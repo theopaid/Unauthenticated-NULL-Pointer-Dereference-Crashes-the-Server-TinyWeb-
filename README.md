@@ -1,5 +1,7 @@
 # Security Advisory: Unauthenticated NULL Pointer Dereference Crashes the Server (TinyWeb)
 
+**Assigned CVE ID:** CVE-2026-67184
+
 ## Summary
 
 When TinyWeb fails to parse a request line, it returns an error but leaves the request's URL pointer set to NULL. The caller ignores the error and passes the request to the response builder, which dereferences that NULL pointer and crashes the worker. A few malformed requests take the whole server down, and it does not recover.
